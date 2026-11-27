@@ -7,7 +7,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js?57"></script>
 <script>
 /* автообновление: если открыта старая копия из кэша — перезагрузить свежую */
-(function(){var VER="9";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+(function(){var VER="10";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
  if(!j||!j.v||j.v===VER)return;var k="upd_"+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");
  var u=new URL(location.href);u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();
 </script>
@@ -106,7 +106,7 @@ header{margin-bottom:min(66vw,36dvh,330px)}
   <p class="sub">20 минут разминки — и на площадку без травм</p>
 
   <nav class="bottom">
-    <div class="chip"><i>✓</i><span>Завершено разминок: <b id="n">0</b></span></div>
+    <div class="chip"><i>✓</i><span>Завершено упражнений: <b id="n">0</b> из 22</span></div>
     <a class="card c1" href="index.html">
       <img src="img/ic-warmup.png" alt="" width="240" height="240">
       <span class="ln"></span>
@@ -126,16 +126,17 @@ header{margin-bottom:min(66vw,36dvh,330px)}
 {
 try{sessionStorage.setItem("fromMenu","1")}catch(e){}
 const $=id=>document.getElementById(id);
-const showN=v=>{$("n").textContent=+(v&&v.sessions)||0};
-try{showN(JSON.parse(localStorage.getItem("vb-warmup-v1")))}catch(e){}
+const cnt=v=>v&&v.done?Object.values(v.done).filter(Boolean).length:0;
+const showN=v=>{$("n").textContent=cnt(v)};
+let hasLocal=false;try{const l=localStorage.getItem("vb-warmup-v1");if(l){hasLocal=true;showN(JSON.parse(l))}}catch(e){}
 const tg=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.platform!=="unknown")?Telegram.WebApp:null;
 const ver=v=>{try{return tg&&tg.isVersionAtLeast(v)}catch(e){return false}};
 if(tg){try{tg.ready();tg.expand();
   if(ver("6.1")){tg.setHeaderColor("#06102e");tg.setBackgroundColor("#06102e");tg.BackButton.hide()}
   if(ver("7.10"))tg.setBottomBarColor("#06102e");
   if(ver("7.7"))tg.disableVerticalSwipes();
-  /* счётчик из облака Telegram, если там больше, чем на этом устройстве */
-  if(ver("6.9")&&tg.CloudStorage)tg.CloudStorage.getItem("warmup",(err,v)=>{if(!err&&v){try{const c=JSON.parse(v);if((c.sessions||0)>(+$("n").textContent))showN(c)}catch(e){}}});
+  /* счётчик из облака Telegram — только если на этом устройстве ещё ничего нет (после сброса остаётся 0) */
+  if(ver("6.9")&&tg.CloudStorage)tg.CloudStorage.getItem("warmup",(err,v)=>{if(!err&&v){try{const c=JSON.parse(v);if(!hasLocal)showN(c)}catch(e){}}});
   /* t.me/бот?startapp=rules или =warmup — сразу нужная страница */
   let sp=(tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||"";
   try{if(sessionStorage.getItem("spDone"))sp="";sessionStorage.setItem("spDone","1")}catch(e){}
