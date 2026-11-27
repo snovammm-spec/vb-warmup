@@ -3,69 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Волейбол</title>
+<title>Готов к игре?</title>
 <script src="https://telegram.org/js/telegram-web-app.js?57"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,500;0,700;1,800;1,900&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: короткое приглашение в зал
-   IDEA: табло у входа в спортзал — два больших пути: разминка и правила
-   PICTURE: баннер с мячом на весь экран, две крупные карточки-кнопки снизу
-   COLOUR and TYPE: тёмно-синий зал, красный, жёлтый мяч; Russo One + Rubik
-   LAYOUT: один экран: заголовок сверху, кнопки снизу под палец */
-:root{color-scheme:dark;--navy:#0b2a6b;--red:#d71f2b;--ball:#f5c400}
+/* VOICE: тренер у сетки — «Готов к игре? Разомнись!»
+   IDEA: спортивный постер на весь экран, внизу две большие кнопки как в макете
+   PICTURE: спортсмен в прыжке над сеткой (img/menu-bg.jpg), объёмные иконки на кнопках
+   COLOUR and TYPE: тёмно-синий зал, красный, жёлтый мяч; Exo 2 жирный курсив + Rubik
+   LAYOUT: колонка до 560px: заголовок сверху, спортсмен в середине, счётчик и кнопки снизу */
+:root{color-scheme:dark;--navy:#0b2a6b;--deep:#06102e;--red:#d71f2b;--ball:#f5c400}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{margin:0;height:100%}
 body{--sb:max(env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px));--st:max(env(safe-area-inset-top),calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)));
- margin:0;min-height:100dvh;color:#fff;font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;
- background:#06102e url(img/hero.jpg) 78% center/cover no-repeat;display:flex}
-body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgb(6 16 46/.88) 0%,rgb(6 16 46/.45) 45%,rgb(6 16 46/.92) 100%);pointer-events:none}
-body::after{content:"";position:fixed;left:-5%;right:-5%;bottom:0;height:8px;background:linear-gradient(90deg,#fff 0 33%,#1f4fd1 33% 66%,var(--red) 66%)}
-.wrap{position:relative;z-index:1;width:100%;max-width:640px;margin:0 auto;padding:calc(36px + var(--st)) max(5vw,18px) calc(30px + var(--sb));display:flex;flex-direction:column;gap:28px}
-h1{font:400 clamp(40px,11vw,64px)/1.02 "Russo One",Rubik,sans-serif;margin:0;text-wrap:balance}
-h1 span{display:inline-block;background:var(--red);padding:2px 14px 6px;transform:skewX(-8deg);margin-top:8px;box-shadow:0 8px 24px rgb(215 31 43/.45)}
-.lead{margin:14px 0 0;color:#d4defc;font-size:17px;max-width:30ch}
-.btns{margin-top:auto;display:grid;gap:14px}
+ min-height:100dvh;color:#fff;font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip;
+ background:radial-gradient(120% 70% at 50% 30%,#123a8f 0%,var(--deep) 70%) fixed,var(--deep)}
 :focus-visible{outline:3px solid var(--ball);outline-offset:3px}
-.b{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:16px;align-items:center;min-height:96px;padding:16px 18px;border-radius:20px;text-decoration:none;color:inherit;transition:transform .15s;box-shadow:0 12px 32px rgb(0 0 0/.35)}
-.b:active{transform:scale(.98)}
-.b .ic{width:60px;height:60px;border-radius:16px;display:grid;place-content:center;font-size:32px;line-height:1}
-.b b{display:block;font:400 22px/1.15 "Russo One",Rubik,sans-serif}
-.b small{display:block;margin-top:4px;font-size:14px;opacity:.85}
-.b .ar{font-size:26px;opacity:.8}
-.b1{background:var(--red)}
-.b1 .ic{background:rgb(255 255 255/.18)}
-.b2{background:#fff;color:#0b1a3a}
-.b2 .ic{background:#eef2fa}
-.b2 small{color:#52607d;opacity:1}
-@media(min-width:700px){.wrap{justify-content:center}.btns{margin-top:12px}}
-@media(prefers-reduced-motion:reduce){.b{transition:none}}
+
+.app{position:relative;max-width:560px;min-height:100dvh;margin:0 auto;display:flex;flex-direction:column;
+ padding:calc(26px + var(--st)) 18px calc(22px + var(--sb));
+ background:var(--deep) url(img/menu-bg.jpg) center top/cover no-repeat;overflow:hidden}
+.app::before{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,rgb(6 16 46/.55) 0%,rgb(6 16 46/0) 26%,rgb(6 16 46/0) 52%,rgb(6 16 46/.6) 72%,rgb(6 16 46/.92) 100%)}
+.app>*{position:relative}
+@media(min-width:600px){.app{box-shadow:0 0 80px rgb(0 0 0/.5)}}
+
+header{text-align:center}
+h1{margin:0;font:italic 900 clamp(40px,12.5vw,66px)/1 "Exo 2",Rubik,sans-serif;letter-spacing:-.01em;text-shadow:0 6px 24px rgb(0 0 0/.45)}
+.tag{position:relative;display:inline-block;margin:10px 0 0 18px;padding:4px 28px 8px;background:linear-gradient(180deg,#ec2533,#b5121f);
+ transform:skewX(-14deg);box-shadow:0 10px 28px rgb(215 31 43/.45);border-radius:4px}
+.tag span{display:block;transform:skewX(14deg);font:italic 900 clamp(32px,10vw,54px)/1.05 "Exo 2",Rubik,sans-serif}
+.tag::before{content:"";position:absolute;right:100%;top:18%;width:42px;height:64%;margin-right:8px;
+ background:repeating-linear-gradient(90deg,#d71f2b 0 7px,transparent 7px 13px);opacity:.9}
+.sub{margin:14px auto 0;max-width:30ch;color:#b9c9f2;font:500 clamp(15px,4.2vw,19px)/1.35 "Exo 2",Rubik,sans-serif;text-wrap:balance}
+
+.bottom{margin-top:auto;padding-top:min(62vw,34dvh,340px);display:grid;gap:14px}
+.chip{justify-self:center;display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 10px;border-radius:999px;
+ background:rgb(16 40 104/.75);border:1.5px solid rgb(120 160 255/.45);box-shadow:0 0 22px rgb(60 110 255/.35);backdrop-filter:blur(6px);font-size:16px}
+.chip i{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-content:center;font-style:normal;font-weight:700;font-size:15px}
+.chip b{font-size:18px}
+
+.card{display:grid;grid-template-columns:86px 1px minmax(0,1fr) 52px;gap:16px;align-items:center;min-height:104px;padding:12px 14px 12px 12px;
+ border-radius:22px;text-decoration:none;color:inherit;transition:transform .15s;position:relative;overflow:hidden}
+.card:active{transform:scale(.98)}
+.card img{width:86px;height:86px;object-fit:contain;filter:drop-shadow(0 6px 10px rgb(0 0 0/.3))}
+.card .ln{align-self:stretch;margin:10px 0}
+.card b{display:block;font:700 clamp(20px,5.6vw,25px)/1.1 "Exo 2",Rubik,sans-serif}
+.card small{display:block;margin-top:5px;font-size:clamp(14px,3.9vw,16px)}
+.card .go{width:52px;height:52px;border-radius:14px;display:grid;place-content:center}
+.card .go svg{width:24px;height:24px}
+.c1{background:linear-gradient(135deg,#ef2a37 0%,#c4141f 55%,#9e0d17 100%);box-shadow:0 14px 34px rgb(215 31 43/.45),inset 0 1px 0 rgb(255 255 255/.35);border:1.5px solid rgb(255 255 255/.25)}
+.c1 .ln{background:rgb(255 255 255/.35)}.c1 small{color:#ffd9dc}
+.c1 .go{background:linear-gradient(180deg,#e0222f,#b01320);border:1.5px solid rgb(255 255 255/.35);color:#fff}
+.c2{background:linear-gradient(135deg,#fff 0%,#eef2fa 70%,#dfe7f6 100%);color:#0b1a3a;box-shadow:0 14px 34px rgb(0 0 0/.35),inset 0 1px 0 #fff;border:1.5px solid #fff}
+.c2::after{content:"";position:absolute;right:-20px;bottom:-14px;width:62%;height:34px;transform:rotate(-7deg);
+ background:linear-gradient(180deg,#fff 0 30%,#1f4fd1 30% 64%,#d71f2b 64%);opacity:.9;border-radius:40px 0 0 0;pointer-events:none}
+.c2 .ln{background:#c9d3e8}.c2 small{color:#52607d}
+.c2 .go{background:#fff;color:var(--red);box-shadow:0 4px 12px rgb(11 42 107/.18)}
+.c2>*{position:relative;z-index:1}
+
+.card b{white-space:nowrap}
+@media(max-width:440px){.card{grid-template-columns:64px minmax(0,1fr) 44px;gap:12px;min-height:92px;padding:10px 12px 10px 10px}.card .ln{display:none}.card img{width:64px;height:64px}.card .go{width:44px;height:44px;border-radius:12px}.card b{font-size:clamp(18px,5.4vw,22px)}.card small{font-size:14px}}
+@media(max-height:700px){.bottom{padding-top:min(48vw,240px)}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="app">
   <header>
-    <h1>Волейбол<br><span>играем!</span></h1>
-    <p class="lead">Разминка перед игрой и общие правила нашей группы.</p>
+    <h1>Готов к игре?</h1>
+    <div class="tag"><span>Разомнись!</span></div>
+    <p class="sub">15 минут разминки — и на площадку без травм</p>
   </header>
-  <nav class="btns">
-    <a class="b b1" href="index.html"><span class="ic">🏐</span><span><b>Начать разминку</b><small>4 этапа · 22 упражнения · таймеры</small></span><span class="ar">→</span></a>
-    <a class="b b2" href="rules.html"><span class="ic">📋</span><span><b>Общие правила</b><small>12 правил группы и взносы</small></span><span class="ar">→</span></a>
+
+  <nav class="bottom">
+    <div class="chip"><i>✓</i><span>Завершено разминок: <b id="n">0</b></span></div>
+    <a class="card c1" href="index.html">
+      <img src="img/ic-warmup.png" alt="" width="240" height="240">
+      <span class="ln"></span>
+      <span><b>Начать разминку</b><small>4 этапа · 22 упражнения</small></span>
+      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+    <a class="card c2" href="rules.html">
+      <img src="img/ic-rules.png" alt="" width="240" height="240">
+      <span class="ln"></span>
+      <span><b>Общие правила</b><small>12 правил группы</small></span>
+      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
   </nav>
 </div>
 <script>
 {
 try{sessionStorage.setItem("fromMenu","1")}catch(e){}
+const $=id=>document.getElementById(id);
+const showN=v=>{$("n").textContent=+(v&&v.sessions)||0};
+try{showN(JSON.parse(localStorage.getItem("vb-warmup-v1")))}catch(e){}
 const tg=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.platform!=="unknown")?Telegram.WebApp:null;
 const ver=v=>{try{return tg&&tg.isVersionAtLeast(v)}catch(e){return false}};
 if(tg){try{tg.ready();tg.expand();
   if(ver("6.1")){tg.setHeaderColor("#06102e");tg.setBackgroundColor("#06102e");tg.BackButton.hide()}
+  if(ver("7.10"))tg.setBottomBarColor("#06102e");
   if(ver("7.7"))tg.disableVerticalSwipes();
+  /* счётчик из облака Telegram, если там больше, чем на этом устройстве */
+  if(ver("6.9")&&tg.CloudStorage)tg.CloudStorage.getItem("warmup",(err,v)=>{if(!err&&v){try{const c=JSON.parse(v);if((c.sessions||0)>(+$("n").textContent))showN(c)}catch(e){}}});
   /* t.me/бот?startapp=rules или =warmup — сразу нужная страница */
   let sp=(tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||"";
   try{if(sessionStorage.getItem("spDone"))sp="";sessionStorage.setItem("spDone","1")}catch(e){}
   if(sp==="rules")location.replace("rules.html");else if(sp==="warmup")location.replace("index.html");
-  document.querySelectorAll(".b").forEach(a=>a.addEventListener("click",()=>{try{tg.HapticFeedback.impactOccurred("light")}catch(e){}}));
+  document.querySelectorAll(".card").forEach(a=>a.addEventListener("click",()=>{try{tg.HapticFeedback.impactOccurred("medium")}catch(e){}}));
 }catch(e){}}
 }
 </script>
