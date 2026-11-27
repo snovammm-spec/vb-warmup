@@ -30,7 +30,8 @@ a{color:inherit}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(6 16 46/.92) 0%,rgb(6 16 46/.6) 60%,rgb(6 16 46/.2) 100%)}
 .hero::after{content:"";position:absolute;left:-5%;right:-5%;bottom:0;height:8px;background:linear-gradient(90deg,#fff 0 33%,#1f4fd1 33% 66%,var(--red) 66%)}
 .hero .wrap{position:relative}
-.back{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px 6px 10px;margin-bottom:16px;border-radius:10px;background:rgb(255 255 255/.12);color:#fff;text-decoration:none;font-weight:500;font-size:15px}
+.back svg{width:18px;height:18px}
+.back{display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgb(255 255 255/.25);min-height:40px;padding:6px 14px 6px 10px;margin-bottom:16px;border-radius:10px;background:rgb(255 255 255/.12);color:#fff;text-decoration:none;font-weight:500;font-size:15px}
 .hero h1{font-size:clamp(30px,6vw,48px)}
 .hero h1 span{display:inline-block;background:var(--red);padding:2px 12px;transform:skewX(-8deg);margin-top:6px}
 .hero p{margin:12px 0 0;color:#d4defc;max-width:44ch}
@@ -63,6 +64,7 @@ main{padding-top:22px}
 </head>
 <body>
 <header class="hero"><div class="wrap">
+  <a class="back" href="menu.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Вернуться на главную</a>
   <h1>Общие<br><span>правила</span></h1>
   <p>Правила нашей волейбольной группы. Здоровье важнее азарта 🙏</p>
 </div></header>

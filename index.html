@@ -90,6 +90,9 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .auto:has(input:checked){border-color:var(--navy)}
 .card.nextup{border-color:var(--red);box-shadow:0 0 0 5px rgb(215 31 43/.22)}
 .ct.wait{background:var(--navy);border-color:var(--navy);color:#fff}.ct.wait svg{color:#fff}
+.home{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin-bottom:14px;padding:6px 14px 6px 10px;border-radius:10px;background:rgb(255 255 255/.14);border:1.5px solid rgb(255 255 255/.25);color:#fff;text-decoration:none;font-weight:500;font-size:15px;backdrop-filter:blur(4px)}
+.home svg{width:18px;height:18px}
+.home:hover{background:rgb(255 255 255/.22)}
 .luck{position:fixed;inset:0;z-index:30;display:grid;place-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 45%,#1f4fd1 0%,#0b2a6b 45%,#06102e 100%);color:#fff;opacity:0;pointer-events:none;transition:opacity .3s;cursor:pointer}
 .luck.show{opacity:1;pointer-events:auto}
 .luck h2{font-size:clamp(56px,16vw,120px);line-height:1}
@@ -172,6 +175,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 <body>
 <header class="hero"><div class="wrap">
   <div class="txt">
+    <a class="home" href="menu.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Вернуться на главную</a>
     <h1>Как правильно <span>разминаться</span><br>перед волейболом</h1>
     <p>Нажимайте на карточку, когда сделали упражнение. Четыре этапа, около 20–30 минут.</p>
     <div class="stats"><span>Завершённых разминок: <b id="sessions">0</b></span><span id="last"></span></div>
