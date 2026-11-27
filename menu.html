@@ -7,7 +7,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js?57"></script>
 <script>
 /* автообновление: если открыта старая копия из кэша — перезагрузить свежую */
-(function(){var VER="8";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+(function(){var VER="9";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
  if(!j||!j.v||j.v===VER)return;var k="upd_"+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");
  var u=new URL(location.href);u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();
 </script>
@@ -42,10 +42,11 @@ h1{margin:0;font:italic 900 clamp(40px,12.5vw,66px)/1 "Exo 2",Rubik,sans-serif;l
 .tag span{display:block;transform:skewX(14deg);font:italic 900 clamp(32px,10vw,54px)/1.05 "Exo 2",Rubik,sans-serif}
 .tag::before{content:"";position:absolute;right:100%;top:18%;width:42px;height:64%;margin-right:8px;
  background:repeating-linear-gradient(90deg,#d71f2b 0 7px,transparent 7px 13px);opacity:.9}
-.sub{display:inline-block;margin:14px auto 0;max-width:min(30ch,100%);padding:7px 16px 8px;border-radius:14px;color:#e6edff;font:500 clamp(15px,4.2vw,19px)/1.35 "Exo 2",Rubik,sans-serif;text-wrap:balance;
+header{margin-bottom:min(66vw,36dvh,330px)}
+.sub{align-self:center;text-align:center;margin:auto 0 12px;max-width:min(30ch,100%);padding:7px 16px 8px;border-radius:14px;color:#e6edff;font:500 clamp(15px,4.2vw,19px)/1.35 "Exo 2",Rubik,sans-serif;text-wrap:balance;
  background:rgb(6 16 46/.62);border:1px solid rgb(255 255 255/.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgb(0 0 0/.3)}
 
-.bottom{margin-top:auto;padding-top:min(62vw,34dvh,340px);display:grid;gap:10px}
+.bottom{display:grid;gap:10px}
 .chip{justify-self:center;display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 8px;border-radius:999px;
  background:rgb(16 40 104/.75);border:1.5px solid rgb(120 160 255/.45);box-shadow:0 0 22px rgb(60 110 255/.35);backdrop-filter:blur(6px);font-size:15px;margin-bottom:4px}
 .chip i{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-content:center;font-style:normal;font-weight:700;font-size:15px}
@@ -72,24 +73,24 @@ h1{margin:0;font:italic 900 clamp(40px,12.5vw,66px)/1 "Exo 2",Rubik,sans-serif;l
 
 .card b{white-space:nowrap}
 @media(max-width:440px){.card{grid-template-columns:52px minmax(0,1fr) 40px;gap:12px;min-height:74px;padding:8px 10px 8px 8px}.card .ln{display:none}.card img{width:52px;height:52px}.card .go{width:40px;height:40px}.card b{font-size:clamp(17px,4.9vw,19px)}.card small{font-size:13px}}
-@media(max-height:700px){.bottom{padding-top:min(48vw,240px)}}
+@media(max-height:700px){header{margin-bottom:min(50vw,30dvh,240px)}}
 .art{display:none}
 /* ПК: слева текст и кнопки, справа картинка */
 @media(min-width:1100px){
  body{background:radial-gradient(70% 90% at 72% 40%,#173f9c 0%,var(--deep) 65%) fixed,var(--deep)}
  body::after{content:"";position:fixed;left:-5%;right:-5%;bottom:0;height:8px;background:linear-gradient(90deg,#fff 0 33%,#1f4fd1 33% 66%,var(--red) 66%)}
- .app{max-width:1200px;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,500px);grid-template-rows:auto auto;align-content:center;column-gap:clamp(40px,5vw,80px);
+ .app{max-width:1200px;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,500px);grid-template-rows:auto auto auto;align-content:center;column-gap:clamp(40px,5vw,80px);
   padding:48px clamp(32px,5vw,64px);background:none;box-shadow:none;overflow:visible}
  .app::before{display:none}
- header{grid-column:1;text-align:left;align-self:end}
+ header{grid-column:1;text-align:left;align-self:end;margin-bottom:0}
  h1{font-size:clamp(56px,5.2vw,84px);white-space:nowrap}
  .tag{margin:14px 0 0 58px}.tag span{font-size:clamp(44px,4.4vw,64px)}
- .sub{margin:18px 0 0;max-width:34ch;font-size:clamp(18px,1.6vw,22px)}
+ .sub{grid-column:1;justify-self:start;align-self:start;text-align:left;margin:18px 0 0;max-width:34ch;font-size:clamp(18px,1.6vw,22px)}
  .bottom{grid-column:1;margin-top:0;padding-top:30px;max-width:440px;align-self:start}
  .chip{justify-self:start}
  .card{min-height:84px}
  .card:hover{transform:translateY(-3px)}
- .art{display:block;grid-column:2;grid-row:1/3;align-self:center;height:min(84vh,820px);border-radius:28px;
+ .art{display:block;grid-column:2;grid-row:1/4;align-self:center;height:min(84vh,820px);border-radius:28px;
   background:#06102e url(img/menu-bg.jpg) center 18%/cover no-repeat;box-shadow:0 30px 80px rgb(0 0 0/.55),0 0 0 1px rgb(255 255 255/.08);
   -webkit-mask-image:linear-gradient(180deg,#000 75%,transparent 100%);mask-image:linear-gradient(180deg,#000 75%,transparent 100%)}
 }
@@ -101,8 +102,8 @@ h1{margin:0;font:italic 900 clamp(40px,12.5vw,66px)/1 "Exo 2",Rubik,sans-serif;l
   <header>
     <h1>Готов к игре?</h1>
     <div class="tag"><span>Разомнись!</span></div>
-    <p class="sub">20 минут разминки — и на площадку без травм</p>
   </header>
+  <p class="sub">20 минут разминки — и на площадку без травм</p>
 
   <nav class="bottom">
     <div class="chip"><i>✓</i><span>Завершено разминок: <b id="n">0</b></span></div>
