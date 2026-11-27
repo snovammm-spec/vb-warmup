@@ -1,7 +1,7 @@
 // Telegram-бот «Разминка перед волейболом» для Cloudflare Workers.
 // Отвечает на «Старт» приветствием, держит внизу чата две кнопки:
 //   🏐 Начать разминку — открывает Mini App
-//   📋 Правила перед игрой — присылает правила текстом
+//   📋 Общие правила — открывает страницу правил (rules.html)
 //
 // Секреты задаются в настройках воркера (Settings → Variables and Secrets):
 //   BOT_TOKEN      — токен бота из @BotFather
@@ -13,7 +13,7 @@
 const APP_URL = "https://snovammm-spec.github.io/vb-warmup/";
 
 const BTN_APP = "🏐 Начать разминку";
-const BTN_RULES = "📋 Правила перед игрой";
+const BTN_RULES = "📋 Общие правила";
 
 const WELCOME = `🏐 <b>Разминка перед волейболом</b> 🔥
 
@@ -26,50 +26,22 @@ const WELCOME = `🏐 <b>Разминка перед волейболом</b> �
 ⏱ Таймеры и звуковые сигналы
 ⏭ Автопереход — можно не смотреть на экран
 
-👇 Нажмите кнопку внизу, чтобы начать, или прочитайте правила перед игрой.`;
+👇 Кнопки внизу: «Начать разминку» и «Общие правила».`;
 
-const RULES = `📋 <b>Правила перед игрой</b>
+const RULES_URL = APP_URL + "rules.html";
+const RULES_MSG = "📋 Нажмите кнопку, чтобы открыть общие правила.";
 
-<b>1.</b> Обязательная разминка перед игрой 10-15 минут!
-
-<b>2.</b> Играем максимально аккуратно. Не прыгаем друг на друга. На сетку не нависаем. Перед прыжком рассчитывай, куда приземлишься и как. Запомни! Здоровье важнее азарта🙏
-
-<b>3.</b> Теперь только 2 типа голосования: Да / Нет; Приду / Не приду.
-
-<b>4.</b> Проголосовал «Приду» → оплатил авансом → попал в список.
-
-<b>5.</b> Голосуешь в день игры? (особенно за несколько часов до начала) → нет гарантий, что достанется место.
-
-<b>6.</b> Будешь с гостями? → заранее объясни им правила поведения. Добавь в группу, чтобы голосовали в следующий раз сами. Гостям первая игра бесплатно. Вторая -50%. Далее как у всех.
-
-<b>7.</b> Пришёл? → вторая обувь, убрал за собой, уважал игру, мяч не пинал, вещи не забыл. Пришёл с детьми? → контролируй, чтобы не мешали играть взрослым и не поранились.
-
-<b>8.</b> Финансовые трудности? → плати меньше, но приходи. Заранее предупреди в Личку. Помогай с организационными моментами: прибраться после игры, помочь с приготовлением чая, расстановкой столов - тоже большой вклад.
-
-<b>9.</b> Есть возможность? → стань меценатом.
-
-<b>10.</b> Максимум игроков 21 чел. Заранее разбиваемся на команды по ходу голосования.
-
-<b>11.</b> Меценаты 400+ руб.
-Работяги 400 руб.
-Студенты 200 руб.
-Школьники 100 руб.
-P.S. Кто пришёл с родственниками скидка на каждого родственника 100руб.
-Для гостей, кто впервые - одна игра бесплатно. Вторая игра скидка 50%, далее стандартно.
-
-<b>12.</b> После игры не убегай → оставайся на чай. Мы не только играем, но и знакомимся после игры, находим общие интересы вне зала: рыбалка, IT-сфера, строительство, стоматология, товары из Китая и многое другое.`;
-
-const HELP = "👇 Выберите кнопку внизу: начать разминку или прочитать правила перед игрой.";
+const HELP = "👇 Выберите кнопку внизу: начать разминку или прочитать общие правила.";
 
 // Клавиатура, которая постоянно висит внизу чата
 const KEYBOARD = {
-  keyboard: [[{ text: BTN_APP, web_app: { url: APP_URL } }], [{ text: BTN_RULES }]],
+  keyboard: [[{ text: BTN_APP, web_app: { url: APP_URL } }], [{ text: BTN_RULES, web_app: { url: RULES_URL } }]],
   resize_keyboard: true,
   is_persistent: true,
 };
 
-// Кнопка под сообщением с правилами
-const INLINE_APP = { inline_keyboard: [[{ text: BTN_APP, web_app: { url: APP_URL } }]] };
+// Кнопка под сообщением для команды /rules
+const INLINE_RULES = { inline_keyboard: [[{ text: BTN_RULES, web_app: { url: RULES_URL } }]] };
 
 async function tg(env, method, body) {
   const r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, {
@@ -87,7 +59,7 @@ async function handle(update, env) {
   if (update.callback_query) {
     const q = update.callback_query;
     await tg(env, "answerCallbackQuery", { callback_query_id: q.id });
-    if (q.data === "rules" && q.message) await send(env, q.message.chat.id, RULES, INLINE_APP);
+    if (q.data === "rules" && q.message) await send(env, q.message.chat.id, RULES_MSG, INLINE_RULES);
     return;
   }
   const m = update.message;
@@ -96,11 +68,11 @@ async function handle(update, env) {
   const cmd = text.split(/[\s@]/)[0].toLowerCase();
 
   if (cmd === "/start") {
-    // ссылка t.me/бот?start=rules сразу присылает правила
-    if (text.split(" ")[1] === "rules") return send(env, m.chat.id, RULES, KEYBOARD);
+    // ссылка t.me/бот?start=rules присылает кнопку правил
+    if (text.split(" ")[1] === "rules") return send(env, m.chat.id, RULES_MSG, INLINE_RULES);
     return send(env, m.chat.id, WELCOME, KEYBOARD);
   }
-  if (cmd === "/rules" || text === BTN_RULES) return send(env, m.chat.id, RULES, KEYBOARD);
+  if (cmd === "/rules") return send(env, m.chat.id, RULES_MSG, INLINE_RULES);
   return send(env, m.chat.id, HELP, KEYBOARD);
 }
 
@@ -124,7 +96,7 @@ export default {
       const commands = await tg(env, "setMyCommands", {
         commands: [
           { command: "start", description: "Начать" },
-          { command: "rules", description: "Правила перед игрой" },
+          { command: "rules", description: "Общие правила" },
         ],
       });
       const ok = webhook.ok && commands.ok;

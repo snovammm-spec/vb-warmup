@@ -272,6 +272,8 @@ if(tg){
     tg.onEvent("themeChanged",()=>{document.documentElement.dataset.theme=tg.colorScheme==="dark"?"dark":"light"});
   }catch(e){}
 }
+/* t.me/бот?startapp=rules или index.html#rules — сразу открыть общие правила */
+{let sp="";try{sp=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||""}catch(e){}if(sp==="rules"||location.hash==="#rules")location.replace("rules.html")}
 /* облачное хранилище Telegram: отметки и счётчик синхронизируются между устройствами */
 const cloud={
   ok:()=>tg&&ver("6.9")&&tg.CloudStorage,
