@@ -7,7 +7,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js?57"></script>
 <script>
 /* автообновление: если открыта старая копия из кэша — перезагрузить свежую */
-(function(){var VER="10";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+(function(){var VER="11";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
  if(!j||!j.v||j.v===VER)return;var k="upd_"+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");
  var u=new URL(location.href);u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();
 </script>
@@ -43,10 +43,11 @@ h1{margin:0;font:italic 900 clamp(40px,12.5vw,66px)/1 "Exo 2",Rubik,sans-serif;l
 .tag::before{content:"";position:absolute;right:100%;top:18%;width:42px;height:64%;margin-right:8px;
  background:repeating-linear-gradient(90deg,#d71f2b 0 7px,transparent 7px 13px);opacity:.9}
 header{margin-bottom:min(66vw,36dvh,330px)}
+.sub{display:none!important}
 .sub{align-self:center;text-align:center;margin:auto 0 12px;max-width:min(30ch,100%);padding:7px 16px 8px;border-radius:14px;color:#e6edff;font:500 clamp(15px,4.2vw,19px)/1.35 "Exo 2",Rubik,sans-serif;text-wrap:balance;
  background:rgb(6 16 46/.62);border:1px solid rgb(255 255 255/.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgb(0 0 0/.3)}
 
-.bottom{display:grid;gap:10px}
+.bottom{margin-top:auto;display:grid;gap:10px}
 .chip{justify-self:center;display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 8px;border-radius:999px;
  background:rgb(16 40 104/.75);border:1.5px solid rgb(120 160 255/.45);box-shadow:0 0 22px rgb(60 110 255/.35);backdrop-filter:blur(6px);font-size:15px;margin-bottom:4px}
 .chip i{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-content:center;font-style:normal;font-weight:700;font-size:15px}
@@ -85,7 +86,7 @@ header{margin-bottom:min(66vw,36dvh,330px)}
  header{grid-column:1;text-align:left;align-self:end;margin-bottom:0}
  h1{font-size:clamp(56px,5.2vw,84px);white-space:nowrap}
  .tag{margin:14px 0 0 58px}.tag span{font-size:clamp(44px,4.4vw,64px)}
- .sub{grid-column:1;justify-self:start;align-self:start;text-align:left;margin:18px 0 0;max-width:34ch;font-size:clamp(18px,1.6vw,22px)}
+ .sub{display:inline-block!important;grid-column:1;justify-self:start;align-self:start;text-align:left;margin:18px 0 0;max-width:34ch;font-size:clamp(18px,1.6vw,22px)}
  .bottom{grid-column:1;margin-top:0;padding-top:30px;max-width:440px;align-self:start}
  .chip{justify-self:start}
  .card{min-height:84px}

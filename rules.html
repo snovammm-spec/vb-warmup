@@ -7,7 +7,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js?57"></script>
 <script>
 /* автообновление: если открыта старая копия из кэша — перезагрузить свежую */
-(function(){var VER="10";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+(function(){var VER="11";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
  if(!j||!j.v||j.v===VER)return;var k="upd_"+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");
  var u=new URL(location.href);u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();
 </script>
