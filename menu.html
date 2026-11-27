@@ -7,7 +7,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js?57"></script>
 <script>
 /* автообновление: если открыта старая копия из кэша — перезагрузить свежую */
-(function(){var VER="7";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+(function(){var VER="8";try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
  if(!j||!j.v||j.v===VER)return;var k="upd_"+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");
  var u=new URL(location.href);u.searchParams.set("v",j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}})();
 </script>
@@ -42,7 +42,8 @@ h1{margin:0;font:italic 900 clamp(40px,12.5vw,66px)/1 "Exo 2",Rubik,sans-serif;l
 .tag span{display:block;transform:skewX(14deg);font:italic 900 clamp(32px,10vw,54px)/1.05 "Exo 2",Rubik,sans-serif}
 .tag::before{content:"";position:absolute;right:100%;top:18%;width:42px;height:64%;margin-right:8px;
  background:repeating-linear-gradient(90deg,#d71f2b 0 7px,transparent 7px 13px);opacity:.9}
-.sub{margin:14px auto 0;max-width:30ch;color:#b9c9f2;font:500 clamp(15px,4.2vw,19px)/1.35 "Exo 2",Rubik,sans-serif;text-wrap:balance}
+.sub{display:inline-block;margin:14px auto 0;max-width:min(30ch,100%);padding:7px 16px 8px;border-radius:14px;color:#e6edff;font:500 clamp(15px,4.2vw,19px)/1.35 "Exo 2",Rubik,sans-serif;text-wrap:balance;
+ background:rgb(6 16 46/.62);border:1px solid rgb(255 255 255/.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgb(0 0 0/.3)}
 
 .bottom{margin-top:auto;padding-top:min(62vw,34dvh,340px);display:grid;gap:10px}
 .chip{justify-self:center;display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 8px;border-radius:999px;
