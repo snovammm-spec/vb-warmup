@@ -127,7 +127,8 @@ const ver=v=>{try{return tg&&tg.isVersionAtLeast(v)}catch(e){return false}};
 if(tg){
   try{tg.ready();tg.expand();
     if(ver("6.1")){tg.setHeaderColor("#06102e");tg.setBackgroundColor(tg.colorScheme==="dark"?"#071230":"#eef2fa");
-}
+      let fm=false;try{fm=!!sessionStorage.getItem("fromMenu");if(!sessionStorage.getItem("spDone"))sessionStorage.setItem("spDone","1")}catch(e){}
+      if(fm){tg.BackButton.show();tg.BackButton.onClick(()=>{location.href="menu.html"})}else tg.BackButton.hide()}
     if(ver("7.7"))tg.disableVerticalSwipes();
     document.documentElement.dataset.theme=tg.colorScheme==="dark"?"dark":"light";
     tg.onEvent("themeChanged",()=>{document.documentElement.dataset.theme=tg.colorScheme==="dark"?"dark":"light"});

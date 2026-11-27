@@ -273,7 +273,8 @@ if(tg){
   }catch(e){}
 }
 /* t.me/бот?startapp=rules или index.html#rules — сразу открыть общие правила */
-{let sp="";try{sp=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||""}catch(e){}if(sp==="rules"||location.hash==="#rules")location.replace("rules.html")}
+{let sp="";try{sp=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||"";if(sessionStorage.getItem("spDone"))sp="";sessionStorage.setItem("spDone","1")}catch(e){}if(sp==="rules"||location.hash==="#rules")location.replace("rules.html")}
+const fromMenu=(()=>{try{return !!sessionStorage.getItem("fromMenu")}catch(e){return false}})();
 /* облачное хранилище Telegram: отметки и счётчик синхронизируются между устройствами */
 const cloud={
   ok:()=>tg&&ver("6.9")&&tg.CloudStorage,
@@ -310,7 +311,7 @@ function cue(left){if(left>=1&&left<=3)hap.tick();if(left>3&&left<=10)sfx.tick()
 function tgChrome(){
   if(!tg)return;
   try{if(ver("6.2")){(run||autoT)?tg.enableClosingConfirmation():tg.disableClosingConfirmation()}
-    if(ver("6.1")){st.cur>0?tg.BackButton.show():tg.BackButton.hide()}}catch(e){}
+    if(ver("6.1")){(st.cur>0||fromMenu)?tg.BackButton.show():tg.BackButton.hide()}}catch(e){}
 }
 function paintAll(){tgChrome();
   $("clock").textContent=fmt(Math.max(allLeft,0));
@@ -455,7 +456,7 @@ $("finish").addEventListener("click",()=>{
   $("luck").classList.add("show");luckT=setTimeout(closeLuck,3000);
 });
 $("luck").addEventListener("click",closeLuck);
-if(tg&&ver("6.1"))tg.BackButton.onClick(()=>{if($("luck").classList.contains("show"))closeLuck();else if(st.cur>0)go(st.cur-1)});
+if(tg&&ver("6.1"))tg.BackButton.onClick(()=>{if($("luck").classList.contains("show"))closeLuck();else if(st.cur>0)go(st.cur-1);else if(fromMenu)location.href="menu.html"});
 cloud.load(v=>{const loc=Object.values(st.done).filter(Boolean).length,rem=Object.values(v.done||{}).filter(Boolean).length;
   if((v.sessions||0)>st.sessions||rem>loc){st=Object.assign(st,v);try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}if(!run){renderStage();renderProgress()}}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLuck()});
